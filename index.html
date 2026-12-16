@@ -320,9 +320,9 @@
         </a>
       </div>
       <div class="stats">
-        <div><b data-count="16">16</b>apps</div>
-        <div><b data-count="12">12</b>Swift tools &amp; packages</div>
-        <div><b data-count="327">327</b>unit tests passing</div>
+        <div><b data-count="19">19</b>apps</div>
+        <div><b data-count="13">13</b>Swift tools &amp; packages</div>
+        <div><b data-count="380">380</b>unit tests passing</div>
       </div>
     </div>
   </header>
@@ -560,6 +560,48 @@
           <article class="app" data-cat="mac">
             <div class="app-text">
               <div class="app-title">
+                <img src="assets/doze-icon.png" alt="" width="56" height="56">
+                <div><h3>Doze</h3><span class="kind">macOS menu bar app</span></div>
+              </div>
+              <p>Answers “why won’t my Mac sleep?” in plain English, and shows how much battery each night in your bag cost and what kept waking the Mac.</p>
+              <ul><li>Groups IOKit power assertions by the app that owns them, even when a daemon holds them on its behalf</li><li>Turns <code>pmset</code>’s log into sleep sessions with battery drain and wake causes</li><li>Parser about 12× faster after replacing Foundation string search with byte search</li></ul>
+              <div class="tags"><span class="tag">macOS</span><span class="tag">IOKit</span><span class="tag">SwiftUI</span><span class="tag">Parsing</span></div>
+              <div class="links"><a class="btn" href="https://github.com/monsefknk/Doze">View code →</a><a class="btn" href="https://github.com/monsefknk/Doze/releases/latest">Download</a></div>
+            </div>
+            <div class="phones"><img src="assets/doze-busy.png" alt="Doze listing three apps keeping the Mac awake" loading="lazy" style="max-width:380px;width:100%;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)"></div>
+          </article>
+
+          <article class="app" data-cat="mac">
+            <div class="app-text">
+              <div class="app-title">
+                <img src="assets/hush-icon.png" alt="" width="56" height="56">
+                <div><h3>Hush</h3><span class="kind">macOS menu bar app</span></div>
+              </div>
+              <p>One shortcut mutes every microphone at the system level: tap to toggle, hold to talk. The menu shows which apps are listening right now.</p>
+              <ul><li>Mutes the CoreAudio devices themselves, so it works in every call app at once</li><li>Re-mutes within a second if an app turns the mic back on, and only ever undoes its own changes</li><li>Carbon hot key with press and release, so it needs no Accessibility or microphone permission</li></ul>
+              <div class="tags"><span class="tag">macOS</span><span class="tag">CoreAudio</span><span class="tag">SwiftUI</span><span class="tag">Privacy</span></div>
+              <div class="links"><a class="btn" href="https://github.com/monsefknk/Hush">View code →</a><a class="btn" href="https://github.com/monsefknk/Hush/releases/latest">Download</a></div>
+            </div>
+            <div class="phones"><img src="assets/hush-muted.png" alt="Hush menu showing muted microphones and two listening apps" loading="lazy" style="max-width:360px;width:100%;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)"></div>
+          </article>
+
+          <article class="app" data-cat="mac">
+            <div class="app-text">
+              <div class="app-title">
+                <img src="assets/harbor-icon.png" alt="" width="56" height="56">
+                <div><h3>Harbor</h3><span class="kind">macOS developer tool</span></div>
+              </div>
+              <p>Every dev server on your Mac in the menu bar: its port, its stack, the project it belongs to, and whether the café Wi-Fi can reach it. Open it, copy its URL or stop it.</p>
+              <ul><li>Reads listening sockets straight from libproc, the interface <code>lsof</code> uses; a full scan takes about 45 ms</li><li>Recognises about 30 stacks (Vite, Rails, Django, Postgres…) by whole-word matching</li><li>Flags servers bound to 0.0.0.0, which anyone on the network can reach</li></ul>
+              <div class="tags"><span class="tag">macOS</span><span class="tag">libproc</span><span class="tag">SwiftUI</span><span class="tag">Developer tools</span></div>
+              <div class="links"><a class="btn" href="https://github.com/monsefknk/Harbor">View code →</a><a class="btn" href="https://github.com/monsefknk/Harbor/releases/latest">Download</a></div>
+            </div>
+            <div class="phones"><img src="assets/harbor-servers.png" alt="Harbor listing six local servers" loading="lazy" style="max-width:400px;width:100%;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)"></div>
+          </article>
+
+          <article class="app" data-cat="mac">
+            <div class="app-text">
+              <div class="app-title">
                 <img src="assets/twins-icon.png" alt="" width="56" height="56">
                 <div><h3>Twins</h3><span class="kind">macOS utility</span></div>
               </div>
@@ -609,6 +651,16 @@
           <p>Reusable code and developer tools, tested and documented.</p>
         </div>
         <div class="grid">
+          <article class="card">
+            <h3>Scrub</h3>
+            <p>Finds stale build output in every ecosystem at once (node_modules, target, .build, DerivedData, virtualenvs: 27 kinds) and moves it to the Trash. One binary for macOS and Linux.</p>
+<pre><span class="c">$</span> scrub ~/code
+  1.4 GB  python  ~/code/ml/.venv        idle 94 days
+  812 MB  node    ~/code/old/node_modules idle 211 days
+3.4 GB reclaimable in 5 folders.</pre>
+            <div class="tags"><span class="tag">CLI</span><span class="tag">POSIX</span><span class="tag">macOS &amp; Linux</span><span class="tag">XCTest</span></div>
+            <a class="more" href="https://github.com/monsefknk/Scrub">View on GitHub →</a>
+          </article>
           <article class="card">
             <h3>FormRules</h3>
             <p>Composable, type-safe validation rules for Swift and SwiftUI forms, built with result builders.</p>
