@@ -101,9 +101,9 @@
       display: grid; grid-template-columns: 1fr 1.25fr; gap: 2rem; align-items: center;
       background: linear-gradient(180deg, var(--surface), #111117); border: 1px solid var(--line);
       border-radius: 24px; padding: clamp(1.4rem, 4vw, 2.5rem); overflow: hidden;
-      opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease;
     }
-    .app.visible { opacity: 1; transform: none; }
+    .js .app { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+    .js .app.visible { opacity: 1; transform: none; }
     .app:nth-child(even) .app-text { order: 2; }
     @media (max-width: 860px) { .app { grid-template-columns: 1fr; } .app:nth-child(even) .app-text { order: 0; } }
     .app-title { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.8rem; }
@@ -453,7 +453,8 @@ Restored 1 file.</pre>
   </footer>
 
   <script>
-    // Fade the app cards in as they scroll into view.
+    // Fade the app cards in as they scroll into view (cards stay visible if this script never runs).
+    document.documentElement.classList.add('js');
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
