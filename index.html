@@ -186,9 +186,9 @@
         </a>
       </div>
       <div class="stats">
-        <div><b>4</b>iOS apps</div>
-        <div><b>2</b>Swift tools &amp; packages</div>
-        <div><b>66</b>unit tests passing</div>
+        <div><b>7</b>apps</div>
+        <div><b>5</b>Swift tools &amp; packages</div>
+        <div><b>118</b>unit tests passing</div>
       </div>
     </div>
   </header>
@@ -197,7 +197,7 @@
     <section id="apps">
       <div class="wrap">
         <div class="section-head">
-          <h2>iOS apps</h2>
+          <h2>Apps</h2>
           <p>Built with SwiftUI, Swift 6 and strict concurrency. The core logic of each app is a separate Swift package with its own test suite.</p>
         </div>
 
@@ -288,6 +288,48 @@
               <div class="phone"><img src="assets/comethop-gameover.jpg" alt="Comet Hop game over" loading="lazy"></div>
             </div>
           </article>
+
+          <article class="app">
+            <div class="app-text">
+              <div class="app-title">
+                <img src="assets/ratio-icon.png" alt="" width="56" height="56">
+                <div><h3>Ratio</h3><span class="kind">Recipe scaler</span></div>
+              </div>
+              <p>Paste any ingredient list — Ratio understands it, scales it to any number of servings and converts between metric and US units.</p>
+              <ul><li>Hand-written natural-language ingredient parser</li><li>Unicode fractions, mixed numbers and ranges like “1–2 tsp”</li><li>Smart unit normalisation: 48 tsp becomes 1 cup</li></ul>
+              <div class="tags"><span class="tag">SwiftUI</span><span class="tag">SwiftData</span><span class="tag">Parsing</span><span class="tag">Swift Testing</span></div>
+              <div class="links"><a class="btn" href="https://github.com/monsefknk/Ratio">View code →</a></div>
+            </div>
+            <div class="phones"><div class="phone"><img src="assets/ratio-list.jpg" alt="Ratio recipe list" loading="lazy"></div><div class="phone"><img src="assets/ratio-scaled.jpg" alt="Ratio recipe scaled ×3" loading="lazy"></div><div class="phone"><img src="assets/ratio-metric.jpg" alt="Ratio converted to metric" loading="lazy"></div></div>
+          </article>
+
+          <article class="app">
+            <div class="app-text">
+              <div class="app-title">
+                <img src="assets/recall-icon.png" alt="" width="56" height="56">
+                <div><h3>Recall</h3><span class="kind">Spaced-repetition flashcards</span></div>
+              </div>
+              <p>Flashcards that schedule each review right before you would forget, using the SM-2 algorithm.</p>
+              <ul><li>SuperMemo-2 scheduler, tested against the textbook interval sequence</li><li>3D card flip with interval preview on every grade button</li><li>Daily new-card allowance so reviews never pile up</li></ul>
+              <div class="tags"><span class="tag">SwiftUI</span><span class="tag">SwiftData</span><span class="tag">Algorithms</span><span class="tag">Animation</span></div>
+              <div class="links"><a class="btn" href="https://github.com/monsefknk/Recall">View code →</a></div>
+            </div>
+            <div class="phones"><div class="phone"><img src="assets/recall-decks.jpg" alt="Recall decks" loading="lazy"></div><div class="phone"><img src="assets/recall-question.jpg" alt="Recall question side" loading="lazy"></div><div class="phone"><img src="assets/recall-answer.jpg" alt="Recall answer side" loading="lazy"></div></div>
+          </article>
+
+          <article class="app">
+            <div class="app-text">
+              <div class="app-title">
+                <img src="assets/clipstack-icon.png" alt="" width="56" height="56">
+                <div><h3>Clipstack</h3><span class="kind">macOS menu bar app</span></div>
+              </div>
+              <p>Clipboard history that lives in the menu bar and respects your passwords — anything a password manager marks as secret is never stored.</p>
+              <ul><li>MenuBarExtra app with ⌘1–⌘9 shortcuts, pins and search</li><li>Detects links, code, numbers and shows colour swatches for hex codes</li><li>README screenshot rendered by the app itself with ImageRenderer</li></ul>
+              <div class="tags"><span class="tag">macOS</span><span class="tag">SwiftUI</span><span class="tag">AppKit</span><span class="tag">Privacy</span></div>
+              <div class="links"><a class="btn" href="https://github.com/monsefknk/Clipstack">View code →</a></div>
+            </div>
+            <div class="phones"><img src="assets/clipstack-popover.jpg" alt="Clipstack popover" loading="lazy" style="max-width:380px;width:100%;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)"></div>
+          </article>
         </div>
       </div>
     </section>
@@ -319,6 +361,29 @@
 Restored 1 file.</pre>
             <div class="tags"><span class="tag">CLI</span><span class="tag">ArgumentParser</span><span class="tag">FileManager</span><span class="tag">macOS</span></div>
             <a class="more" href="https://github.com/monsefknk/Sortie">View on GitHub →</a>
+          </article>
+          <article class="card">
+            <h3>GitPulse</h3>
+            <p>The rhythm of any git repository in your terminal: a weekday × hour heat map, streaks, top authors and code hotspots.</p>
+<pre><span class="c">$</span> gitpulse ~/code/app --since "6 months ago"
+  Mon  ··░░··▒▒██▓▓▓▓▒▒▒▒▒▒
+  Tue  ▒▒░░░░▒▒▓▓▒▒▒▒░░░░▒▒</pre>
+            <div class="tags"><span class="tag">CLI</span><span class="tag">git</span><span class="tag">Data viz</span></div>
+            <a class="more" href="https://github.com/monsefknk/GitPulse">View on GitHub →</a>
+          </article>
+          <article class="card">
+            <h3>Diffable</h3>
+            <p>Myers' O(ND) diff algorithm from scratch, with line and word diffs, <code>diff -u</code> output and SwiftUI views. Minimality proven by 200 randomized tests.</p>
+            <img src="assets/diffable.jpg" alt="Diffable line and word diff views" loading="lazy" style="border-radius:12px;margin-bottom:1rem">
+            <div class="tags"><span class="tag">Swift Package</span><span class="tag">Algorithms</span><span class="tag">SwiftUI</span></div>
+            <a class="more" href="https://github.com/monsefknk/Diffable">View on GitHub →</a>
+          </article>
+          <article class="card">
+            <h3>Deckdown</h3>
+            <p>Markdown to a single self-contained HTML slide deck, with speaker notes, themes, overview grid and watch mode. Built on Apple's swift-markdown.</p>
+            <img src="assets/deckdown-slide.jpg" alt="A Deckdown slide" loading="lazy" style="border-radius:12px;margin-bottom:1rem">
+            <div class="tags"><span class="tag">CLI</span><span class="tag">swift-markdown</span><span class="tag">HTML/CSS/JS</span></div>
+            <a class="more" href="https://github.com/monsefknk/Deckdown">View on GitHub →</a>
           </article>
         </div>
       </div>
@@ -365,7 +430,7 @@ Restored 1 file.</pre>
           <h3>Skills</h3>
           <div class="skills">
             <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">SwiftData</span><span class="tag">Swift Charts</span>
-            <span class="tag">SpriteKit</span><span class="tag">async/await</span><span class="tag">Swift Testing</span><span class="tag">Swift Package Manager</span>
+            <span class="tag">SpriteKit</span><span class="tag">AppKit</span><span class="tag">async/await</span><span class="tag">Swift Testing</span><span class="tag">Swift Package Manager</span>
             <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Machine learning</span><span class="tag">Algorithms</span><span class="tag">Git</span>
           </div>
         </div>
