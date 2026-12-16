@@ -1,105 +1,400 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Monsef Kounka - Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monsef Kounka — Portfolio</title>
+  <meta name="description" content="Monsef Kounka — iOS apps in Swift and SwiftUI, Python, and a love for math and logic-based problem solving.">
+  <meta property="og:title" content="Monsef Kounka — Portfolio">
+  <meta property="og:description" content="iOS apps in Swift and SwiftUI, Swift packages and command-line tools.">
+  <meta property="og:image" content="https://monsefknk.github.io/assets/tabby-detail.jpg">
+  <meta name="theme-color" content="#0b0b0f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23e5383b'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'>MK</text></svg>">
   <style>
+    :root {
+      --bg: #0b0b0f;
+      --surface: #14141b;
+      --surface-2: #1c1c25;
+      --line: #2a2a35;
+      --text: #f2f2f5;
+      --muted: #a0a0ad;
+      --accent: #e5383b;
+      --accent-2: #ff6b6b;
+      --radius: 18px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
     body {
       margin: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #0a0a0a;
-      color: #f0f0f0;
-      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    header {
-      padding: 2rem;
-      text-align: center;
-      background: linear-gradient(90deg, #330000, #660000);
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .wrap { width: min(var(--max), 100% - 2.5rem); margin-inline: auto; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: saturate(160%) blur(14px);
+      -webkit-backdrop-filter: saturate(160%) blur(14px);
+      background: rgba(11, 11, 15, 0.72);
+      border-bottom: 1px solid var(--line);
     }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-weight: 800; letter-spacing: -0.02em; text-decoration: none; font-size: 1.1rem; }
+    .logo span { color: var(--accent); }
+    nav ul { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
+    nav ul a { text-decoration: none; color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+    nav ul a:hover { color: var(--text); }
+    @media (max-width: 640px) { nav ul li:not(:last-child) { display: none; } }
+
+    /* Hero */
+    .hero { position: relative; padding: clamp(4rem, 12vw, 8rem) 0 clamp(3rem, 8vw, 5rem); overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: -40% -10% auto auto; width: 70vw; height: 70vw; max-width: 900px; max-height: 900px;
+      background: radial-gradient(circle, rgba(229, 56, 59, 0.28), transparent 60%);
+      filter: blur(10px); pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.35rem 0.85rem; border: 1px solid var(--line); border-radius: 999px;
+      color: var(--muted); font-size: 0.85rem; background: var(--surface);
+    }
+    .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: #34c759; box-shadow: 0 0 10px #34c759; }
     h1 {
-      font-size: 3rem;
-      background: linear-gradient(90deg, red, darkred);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: slideIn 2s ease-out;
+      font-size: clamp(2.6rem, 8vw, 5.2rem); line-height: 1.02; letter-spacing: -0.04em; margin: 1.2rem 0 1rem;
+      animation: rise 0.9s cubic-bezier(.2,.8,.2,1) both;
     }
-    @keyframes slideIn {
-      from { transform: translateY(-100px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+    h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2) 60%, #ffb4a2); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { font-size: clamp(1.05rem, 2.2vw, 1.3rem); color: var(--muted); max-width: 40rem; margin: 0 0 2rem; animation: rise 0.9s 0.1s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; animation: rise 0.9s 0.2s cubic-bezier(.2,.8,.2,1) both; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.3rem; border-radius: 12px;
+      font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: var(--surface); transition: transform .15s, background .15s, border-color .15s;
     }
-    section {
-      padding: 2rem;
+    .btn:hover { transform: translateY(-2px); border-color: #3a3a48; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #f04a4d; }
+    .btn svg { width: 18px; height: 18px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 2.5rem; margin-top: 3rem; color: var(--muted); }
+    .stats b { display: block; font-size: 1.8rem; color: var(--text); letter-spacing: -0.02em; }
+
+    /* Sections */
+    section { padding: clamp(3rem, 8vw, 5.5rem) 0; scroll-margin-top: 64px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.03em; margin: 0; }
+    .section-head p { color: var(--muted); margin: 0; max-width: 32rem; }
+
+    /* App cards */
+    .apps { display: grid; gap: 1.5rem; }
+    .app {
+      display: grid; grid-template-columns: 1fr 1.25fr; gap: 2rem; align-items: center;
+      background: linear-gradient(180deg, var(--surface), #111117); border: 1px solid var(--line);
+      border-radius: 24px; padding: clamp(1.4rem, 4vw, 2.5rem); overflow: hidden;
+      opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease;
     }
-    .projects {
-      display: flex;
-      overflow-x: auto;
-      gap: 2rem;
-      padding: 2rem 0;
+    .app.visible { opacity: 1; transform: none; }
+    .app:nth-child(even) .app-text { order: 2; }
+    @media (max-width: 860px) { .app { grid-template-columns: 1fr; } .app:nth-child(even) .app-text { order: 0; } }
+    .app-title { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.8rem; }
+    .app-title img { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+    .app h3 { font-size: 1.6rem; margin: 0; letter-spacing: -0.02em; }
+    .app .kind { color: var(--muted); font-size: 0.9rem; }
+    .app p { color: #c9c9d3; margin: 0 0 1rem; }
+    .app ul { margin: 0 0 1.2rem; padding-left: 1.1rem; color: var(--muted); }
+    .app li { margin-bottom: 0.25rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.4rem; }
+    .tag { font-size: 0.78rem; font-weight: 600; padding: 0.28rem 0.65rem; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: #d6d6de; }
+    .links { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+    .links .btn { padding: 0.6rem 1rem; font-size: 0.92rem; }
+    .phones { display: flex; justify-content: center; gap: clamp(0.6rem, 2vw, 1.1rem); }
+    .phone {
+      flex: 1; max-width: 200px; border-radius: 26px; overflow: hidden; border: 6px solid #22222c;
+      box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); background: #000;
     }
-    .project {
-      background-color: #1a1a1a;
-      border-radius: 10px;
-      padding: 1rem;
-      min-width: 300px;
-      transition: transform 0.3s ease;
-      cursor: pointer;
+    .phone:nth-child(2) { transform: translateY(-18px); }
+    .phone img { aspect-ratio: 9 / 19.5; object-fit: cover; width: 100%; }
+
+    /* Smaller cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem;
+      display: flex; flex-direction: column; transition: transform .2s, border-color .2s;
     }
-    .project:hover {
-      transform: scale(1.05);
-      background-color: #2a2a2a;
+    .card:hover { transform: translateY(-4px); border-color: #3a3a48; }
+    .card h3 { margin: 0 0 0.4rem; font-size: 1.25rem; }
+    .card p { color: var(--muted); margin: 0 0 1rem; }
+    .card .tags { margin-bottom: 1rem; }
+    .card .more { margin-top: auto; font-weight: 600; color: var(--accent-2); text-decoration: none; }
+    .card .more:hover { text-decoration: underline; }
+    pre {
+      background: #0d0d12; border: 1px solid var(--line); border-radius: 12px; padding: 1rem; overflow-x: auto;
+      font: 0.82rem/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: #d6d6de; margin: 0 0 1rem;
     }
-    footer {
-      text-align: center;
-      padding: 2rem;
-      color: #aaa;
-      font-size: 0.9rem;
-    }
-    .animated-title:hover {
-      color: red;
-      text-shadow: 0 0 10px red;
-      transform: scale(1.1);
-      transition: all 0.3s ease;
-    }
+    .k { color: #ff7ab2; } .s { color: #fc6a5d; } .f { color: #67b7a4; } .c { color: #6c7986; }
+
+    /* Skills + about */
+    .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: start; }
+    @media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
+    .about p { color: #c9c9d3; font-size: 1.1rem; margin-top: 0; }
+    .skills { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .skills .tag { font-size: 0.9rem; padding: 0.45rem 0.85rem; }
+    .older .card { background: transparent; }
+
+    /* Contact */
+    .contact { text-align: center; background: radial-gradient(ellipse at top, rgba(229,56,59,.18), transparent 60%), var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: clamp(2.5rem, 7vw, 4.5rem) 1.5rem; }
+    .contact p { color: var(--muted); max-width: 32rem; margin: 0.8rem auto 2rem; }
+    .contact .actions { justify-content: center; animation: none; }
+    footer { padding: 2.5rem 0; color: var(--muted); font-size: 0.9rem; text-align: center; }
+    :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 6px; }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1 class="animated-title">Monsef Kounka</h1>
-  </header>
+  <nav>
+    <div class="wrap">
+      <a class="logo" href="#top">Monsef<span>.</span></a>
+      <ul>
+        <li><a href="#apps">Apps</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="https://github.com/monsefknk">GitHub</a></li>
+      </ul>
+    </div>
+  </nav>
 
-  <section>
-    <h2 class="animated-title">🧠 About Me</h2>
-    <p>I’m Monsef Kounka — a Python enthusiast and aspiring AI professional with a deep love for math and logic-based problem solving.</p>
-  </section>
-
-  <section>
-    <h2 class="animated-title">💼 Projects</h2>
-    <div class="projects">
-      <div class="project">
-        <h3>AI Image Classifier (Beta)</h3>
-        <p>Classifies images using machine learning models. Still improving model accuracy and deployment.</p>
+  <header class="hero" id="top">
+    <div class="wrap">
+      <span class="eyebrow"><i></i> Building iOS apps in Swift</span>
+      <h1>Hi, I'm <span class="grad">Monsef Kounka</span>.</h1>
+      <p class="lead">A Python enthusiast and aspiring AI professional with a deep love for math and logic-based problem solving — now building native iOS apps with Swift and SwiftUI.</p>
+      <div class="actions">
+        <a class="btn primary" href="#apps">See my work</a>
+        <a class="btn" href="https://github.com/monsefknk">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
       </div>
-      <div class="project">
-        <h3>Algorithm Visualizer</h3>
-        <p>Visual tool for understanding sorting and pathfinding algorithms in real-time using animations.</p>
-      </div>
-      <div class="project">
-        <h3>Personal Finance Tracker (CLI)</h3>
-        <p>Helps track expenses and budget efficiently using a terminal interface.</p>
-      </div>
-      <div class="project">
-        <h3>Flask Web Blog</h3>
-        <p>A dynamic blogging platform built with Python and Flask for publishing and managing posts.</p>
+      <div class="stats">
+        <div><b>4</b>iOS apps</div>
+        <div><b>2</b>Swift tools &amp; packages</div>
+        <div><b>66</b>unit tests passing</div>
       </div>
     </div>
-  </section>
+  </header>
+
+  <main>
+    <section id="apps">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>iOS apps</h2>
+          <p>Built with SwiftUI, Swift 6 and strict concurrency. The core logic of each app is a separate Swift package with its own test suite.</p>
+        </div>
+
+        <div class="apps">
+          <article class="app">
+            <div class="app-text">
+              <div class="app-title">
+                <img src="assets/tabby-icon.png" alt="" width="56" height="56">
+                <div><h3>Tabby</h3><span class="kind">Expense splitting</span></div>
+              </div>
+              <p>Tracks who paid what on a trip, in a flat or at dinner, then works out the fewest payments that settle everyone up.</p>
+              <ul>
+                <li>Money stored as integer cents; splits never lose a cent</li>
+                <li>Greedy debt simplification — at most <em>n − 1</em> payments</li>
+                <li>On-device storage with SwiftData</li>
+              </ul>
+              <div class="tags"><span class="tag">SwiftUI</span><span class="tag">SwiftData</span><span class="tag">Swift Testing</span><span class="tag">Algorithms</span></div>
+              <div class="links"><a class="btn" href="https://github.com/monsefknk/Tabby">View code →</a></div>
+            </div>
+            <div class="phones">
+              <div class="phone"><img src="assets/tabby-list.jpg" alt="Tabby groups list" loading="lazy"></div>
+              <div class="phone"><img src="assets/tabby-detail.jpg" alt="Tabby expenses for a trip" loading="lazy"></div>
+              <div class="phone"><img src="assets/tabby-balances.jpg" alt="Tabby balances and settle up" loading="lazy"></div>
+            </div>
+          </article>
+
+          <article class="app">
+            <div class="app-text">
+              <div class="app-title">
+                <img src="assets/ember-icon.png" alt="" width="56" height="56">
+                <div><h3>Ember</h3><span class="kind">Habit tracker</span></div>
+              </div>
+              <p>Build small daily habits, keep the streak alive and watch your progress fill a GitHub-style heat map.</p>
+              <ul>
+                <li>Schedule-aware streak engine that handles time zones and rest days</li>
+                <li>16-week heat map, weekly charts and completion rates</li>
+                <li>One-tap check-ins with haptics and animations</li>
+              </ul>
+              <div class="tags"><span class="tag">SwiftUI</span><span class="tag">Swift Charts</span><span class="tag">SwiftData</span><span class="tag">Date maths</span></div>
+              <div class="links"><a class="btn" href="https://github.com/monsefknk/Ember">View code →</a></div>
+            </div>
+            <div class="phones">
+              <div class="phone"><img src="assets/ember-today.jpg" alt="Ember today screen" loading="lazy"></div>
+              <div class="phone"><img src="assets/ember-detail.jpg" alt="Ember habit detail with heat map" loading="lazy"></div>
+              <div class="phone"><img src="assets/ember-stats.jpg" alt="Ember progress charts" loading="lazy"></div>
+            </div>
+          </article>
+
+          <article class="app">
+            <div class="app-text">
+              <div class="app-title">
+                <img src="assets/nimbus-icon.png" alt="" width="56" height="56">
+                <div><h3>Nimbus</h3><span class="kind">Weather</span></div>
+              </div>
+              <p>Live weather for your saved cities, with skies that change colour with the conditions. Runs straight after cloning — no API key needed.</p>
+              <ul>
+                <li>async/await networking with a protocol-based HTTP layer for testing</li>
+                <li>Debounced search using structured concurrency</li>
+                <li>Hourly and 7-day forecasts, loading and error states</li>
+              </ul>
+              <div class="tags"><span class="tag">SwiftUI</span><span class="tag">async/await</span><span class="tag">REST API</span><span class="tag">@Observable</span></div>
+              <div class="links"><a class="btn" href="https://github.com/monsefknk/Nimbus">View code →</a></div>
+            </div>
+            <div class="phones">
+              <div class="phone"><img src="assets/nimbus-cities.jpg" alt="Nimbus saved cities" loading="lazy"></div>
+              <div class="phone"><img src="assets/nimbus-forecast.jpg" alt="Nimbus forecast for Lisbon" loading="lazy"></div>
+            </div>
+          </article>
+
+          <article class="app">
+            <div class="app-text">
+              <div class="app-title">
+                <img src="assets/comethop-icon.png" alt="" width="56" height="56">
+                <div><h3>Comet Hop</h3><span class="kind">Arcade game</span></div>
+              </div>
+              <p>A one-tap game: your comet circles a planet — tap to break orbit and catch the next planet's gravity. Miss and you're lost in space.</p>
+              <ul>
+                <li>Orbit, tangent-launch and capture maths written from scratch</li>
+                <li>Seeded procedural levels with a difficulty curve</li>
+                <li>Particle trails, parallax stars, SwiftUI menus over SpriteKit</li>
+              </ul>
+              <div class="tags"><span class="tag">SpriteKit</span><span class="tag">SwiftUI</span><span class="tag">Game math</span><span class="tag">Procedural generation</span></div>
+              <div class="links"><a class="btn" href="https://github.com/monsefknk/CometHop">View code →</a></div>
+            </div>
+            <div class="phones">
+              <div class="phone"><img src="assets/comethop-menu.jpg" alt="Comet Hop main menu" loading="lazy"></div>
+              <div class="phone"><img src="assets/comethop-play.jpg" alt="Comet Hop gameplay" loading="lazy"></div>
+              <div class="phone"><img src="assets/comethop-gameover.jpg" alt="Comet Hop game over" loading="lazy"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Swift packages &amp; tools</h2>
+          <p>Reusable code and developer tools, tested and documented.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>FormRules</h3>
+            <p>Composable, type-safe validation rules for Swift and SwiftUI forms, built with result builders.</p>
+<pre><span class="k">let</span> password = <span class="f">RuleSet</span>&lt;<span class="f">String</span>&gt; {
+    <span class="f">Rule</span>.required
+    <span class="f">Rule</span>.minLength(<span class="s">8</span>)
+    <span class="f">Rule</span>.contains(.decimalDigits, name: <span class="s">"number"</span>)
+}</pre>
+            <div class="tags"><span class="tag">Swift Package</span><span class="tag">Result builders</span><span class="tag">Generics</span><span class="tag">DocC</span></div>
+            <a class="more" href="https://github.com/monsefknk/FormRules">View on GitHub →</a>
+          </article>
+          <article class="card">
+            <h3>Sortie</h3>
+            <p>A safe, undoable command-line tool that tidies a messy folder into neat subfolders by file type or date.</p>
+<pre><span class="c">$</span> sortie ~/Downloads --by date --apply
+  invoice.pdf  →  2026/2026-03/invoice.pdf
+<span class="c">$</span> sortie undo ~/Downloads
+Restored 1 file.</pre>
+            <div class="tags"><span class="tag">CLI</span><span class="tag">ArgumentParser</span><span class="tag">FileManager</span><span class="tag">macOS</span></div>
+            <a class="more" href="https://github.com/monsefknk/Sortie">View on GitHub →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="older">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Earlier projects</h2>
+          <p>Python projects from before I moved into iOS.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>AI Image Classifier (Beta)</h3>
+            <p>Classifies images using machine learning models. Still improving model accuracy and deployment.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Machine learning</span></div>
+          </article>
+          <article class="card">
+            <h3>Algorithm Visualizer</h3>
+            <p>Visual tool for understanding sorting and pathfinding algorithms in real-time using animations.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Algorithms</span></div>
+          </article>
+          <article class="card">
+            <h3>Personal Finance Tracker (CLI)</h3>
+            <p>Helps track expenses and budget efficiently using a terminal interface.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">CLI</span></div>
+          </article>
+          <article class="card">
+            <h3>Flask Web Blog</h3>
+            <p>A dynamic blogging platform built with Python and Flask for publishing and managing posts.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about">
+        <div>
+          <h2>About me</h2>
+          <p>I'm Monsef Kounka — a Python enthusiast and aspiring AI professional with a deep love for math and logic-based problem solving. That same love shows up in my Swift work: splitting money fairly to the cent, streak logic that survives time zones, and orbital maths for a game.</p>
+        </div>
+        <div>
+          <h3>Skills</h3>
+          <div class="skills">
+            <span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">SwiftData</span><span class="tag">Swift Charts</span>
+            <span class="tag">SpriteKit</span><span class="tag">async/await</span><span class="tag">Swift Testing</span><span class="tag">Swift Package Manager</span>
+            <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Machine learning</span><span class="tag">Algorithms</span><span class="tag">Git</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap contact">
+        <h2>Let's build something</h2>
+        <p>Every project here is open source. Have a look at the code, open an issue, or follow along on GitHub.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/monsefknk">Follow on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    &copy; 2025 Monsef Kounka. Built with ❤️ using HTML & CSS.
+    &copy; 2026 Monsef Kounka. Built with ❤️ using HTML &amp; CSS.
   </footer>
 
+  <script>
+    // Fade the app cards in as they scroll into view.
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+      }
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.app').forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>
