@@ -187,8 +187,8 @@
       </div>
       <div class="stats">
         <div><b>9</b>apps</div>
-        <div><b>5</b>Swift tools &amp; packages</div>
-        <div><b>140</b>unit tests passing</div>
+        <div><b>6</b>Swift tools &amp; packages</div>
+        <div><b>151</b>unit tests passing</div>
       </div>
     </div>
   </header>
@@ -412,6 +412,17 @@ Restored 1 file.</pre>
             <img src="assets/deckdown-slide.jpg" alt="A Deckdown slide" loading="lazy" style="border-radius:12px;margin-bottom:1rem">
             <div class="tags"><span class="tag">CLI</span><span class="tag">swift-markdown</span><span class="tag">HTML/CSS/JS</span></div>
             <a class="more" href="https://github.com/monsefknk/Deckdown">View on GitHub →</a>
+          </article>
+          <article class="card">
+            <h3>Typecast</h3>
+            <p>JSON in, Swift <code>Codable</code> out. Infers optionals, Int vs Double, dates, URLs and UUIDs across several examples, using its own JSON parser.</p>
+<pre><span class="c">$</span> typecast order.json --name Order
+struct Order: Codable, Hashable, Sendable {
+    let orderID: Int
+    let createdAt: Date
+    let items: [Item]</pre>
+            <div class="tags"><span class="tag">CLI</span><span class="tag">Parsing</span><span class="tag">Code generation</span></div>
+            <a class="more" href="https://github.com/monsefknk/Typecast">View on GitHub →</a>
           </article>
         </div>
       </div>
