@@ -320,9 +320,9 @@
         </a>
       </div>
       <div class="stats">
-        <div><b data-count="12">12</b>apps</div>
-        <div><b data-count="10">10</b>Swift tools &amp; packages</div>
-        <div><b data-count="228">228</b>unit tests passing</div>
+        <div><b data-count="13">13</b>apps</div>
+        <div><b data-count="11">11</b>Swift tools &amp; packages</div>
+        <div><b data-count="252">252</b>unit tests passing</div>
       </div>
     </div>
   </header>
@@ -473,6 +473,20 @@
             <div class="phones"><div class="phone"><img src="assets/pathfinder-astar.jpg" alt="Pathfinder A* solving a maze" loading="lazy"></div><div class="phone"><img src="assets/pathfinder-dijkstra.jpg" alt="Pathfinder Dijkstra" loading="lazy"></div><div class="phone"><img src="assets/pathfinder-greedy.jpg" alt="Pathfinder greedy search" loading="lazy"></div></div>
           </article>
 
+          <article class="app" data-cat="iphone algorithms">
+            <div class="app-text">
+              <div class="app-title">
+                <img src="assets/euclid-icon.png" alt="" width="56" height="56">
+                <div><h3>Euclid</h3><span class="kind">Rhythm machine</span></div>
+              </div>
+              <p>A four-track drum machine built on Euclidean rhythms: spread k beats evenly over n steps and you get rhythms from around the world, like the Cuban tresillo and the bossa nova.</p>
+              <ul><li>Bjorklund's algorithm, tested against Toussaint's table and for maximal evenness</li><li>Sample-accurate AVAudioEngine scheduling and polyrhythms like 5 against 12</li><li>Synthesised drums, tap tempo, and names for traditional rhythms in any rotation</li></ul>
+              <div class="tags"><span class="tag">AVAudioEngine</span><span class="tag">Canvas</span><span class="tag">Algorithms</span><span class="tag">Swift Testing</span></div>
+              <div class="links"><a class="btn" href="https://github.com/monsefknk/Euclid">View code →</a></div>
+            </div>
+            <div class="phones"><div class="phone"><img src="assets/euclid-tresillo.jpg" alt="Euclid playing a pattern" loading="lazy"></div><div class="phone"><img src="assets/euclid-poly.jpg" alt="A four-ring polyrhythm" loading="lazy"></div></div>
+          </article>
+
           <article class="app" data-cat="iphone ai">
             <div class="app-text">
               <div class="app-title">
@@ -614,6 +628,15 @@ struct Order: Codable, Hashable, Sendable {
             <img src="assets/palette.jpg" alt="Palette filtering commands" loading="lazy" style="border-radius:12px;margin-bottom:1rem">
             <div class="tags"><span class="tag">Swift Package</span><span class="tag">Algorithms</span><span class="tag">SwiftUI</span></div>
             <a class="more" href="https://github.com/monsefknk/Palette">View on GitHub →</a>
+          </article>
+          <article class="card">
+            <h3>Wire</h3>
+            <p>A dependency-free HTTP/1.1 server framework on Apple's Network framework: incremental parser, router with 404/405, middleware, and in-order pipelining, plus a to-do REST API.</p>
+<pre><span class="c">$</span> curl -i -X PUT localhost:8080/todos/1
+HTTP/1.1 405 Method Not Allowed
+Allow: DELETE, GET, PATCH</pre>
+            <div class="tags"><span class="tag">Server-side Swift</span><span class="tag">Networking</span><span class="tag">Concurrency</span></div>
+            <a class="more" href="https://github.com/monsefknk/Wire">View on GitHub →</a>
           </article>
           <article class="card">
             <h3>Lingo</h3>
