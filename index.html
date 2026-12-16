@@ -223,6 +223,14 @@
     /* Principles */
     .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
     @media (max-width: 860px) { .principles { grid-template-columns: 1fr; } }
+    .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    @media (max-width: 860px) { .posts { grid-template-columns: 1fr; } }
+    .post { display: flex; flex-direction: column; padding: 1.8rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); color: inherit; text-decoration: none; transition: transform .25s ease, border-color .25s ease, background-color .3s ease; }
+    .post:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .post .num { font: 700 0.8rem ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; }
+    .post h3 { margin: 0.6rem 0 0.5rem; font-size: 1.2rem; letter-spacing: -0.01em; }
+    .post p { margin: 0 0 1.2rem; color: var(--muted); flex: 1; }
+    .post .read { font-weight: 600; color: var(--accent); }
     .principle { position: relative; padding: 1.8rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
     .principle::after { content: ""; position: absolute; inset: auto -30% -60% auto; width: 220px; height: 220px; background: radial-gradient(circle, var(--glow), transparent 65%); pointer-events: none; }
     .principle .num { font: 700 0.85rem ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); letter-spacing: .08em; }
@@ -279,6 +287,7 @@
         <li><a href="#apps">Apps</a></li>
         <li><a href="#tools">Tools</a></li>
         <li><a href="#approach">Approach</a></li>
+        <li><a href="#writing">Writing</a></li>
         <li><a href="#about">About</a></li>
       </ul>
       <div class="nav-actions">
@@ -662,6 +671,20 @@ Monday through Friday</pre>
       </div>
     </section>
 
+    <section id="writing">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Writing</h2>
+          <p>Short case studies on the problems behind a few of these projects.</p>
+        </div>
+        <div class="posts">
+          <a class="post" href="writing/contrast.html"><span class="num">Contrast</span><h3>Fixing a colour without changing it</h3><p>Finding the nearest accessible colour by moving only lightness in OKLCH, and the hex-rounding bug the tests caught.</p><span class="read">Read →</span></a>
+          <a class="post" href="writing/nine.html"><span class="num">Nine</span><h3>Sudoku with exactly one answer</h3><p>Digging a full grid while a counting solver guards uniqueness, and grading difficulty the way a person solves.</p><span class="read">Read →</span></a>
+          <a class="post" href="writing/palette.html"><span class="num">Palette</span><h3>Fuzzy search that picks the best match</h3><p>Why the first greedy match isn't enough, the dynamic program that replaces it, and testing it against brute force.</p><span class="read">Read →</span></a>
+        </div>
+      </div>
+    </section>
+
     <section id="about">
       <div class="wrap about">
         <div>
@@ -829,8 +852,10 @@ Monday through Friday</pre>
       title: el.querySelector('h3').textContent, kind: 'Swift package / tool', glyph: '{ }', url: el.querySelector('.more').href, el, text: el.textContent }));
     document.querySelectorAll('.older .card').forEach(el => items.push({
       title: el.querySelector('h3').textContent, kind: 'Earlier Python project', glyph: 'py', el, text: el.textContent }));
-    [['Apps', '#apps'], ['Swift packages & tools', '#tools'], ['How I build', '#approach'], ['About me', '#about']].forEach(([t, h]) =>
+    [['Apps', '#apps'], ['Swift packages & tools', '#tools'], ['How I build', '#approach'], ['Writing', '#writing'], ['About me', '#about']].forEach(([t, h]) =>
       items.push({ title: t, kind: 'Section', glyph: '#', el: document.querySelector(h) }));
+    document.querySelectorAll('.post').forEach(el => items.push({
+      title: el.querySelector('h3').textContent, kind: 'Article', glyph: '¶', url: el.href, text: el.textContent }));
     items.push({ title: 'GitHub profile', kind: 'Link', glyph: '↗', url: 'https://github.com/monsefknk' });
     items.push({ title: 'Toggle light / dark theme', kind: 'Action', glyph: '◐', action: () => themeBtn.click() });
 

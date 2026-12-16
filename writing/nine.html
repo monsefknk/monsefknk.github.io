@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sudoku with exactly one answer · Monsef Kounka</title>
+  <meta name="description" content="How Nine generates Sudoku puzzles that have a single solution and lands them on a difficulty, using a counting solver and a logic grader.">
+  <link rel="stylesheet" href="article.css">
+  <script>(()=>{const s=localStorage.getItem('theme');document.documentElement.dataset.theme=s||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')})()</script>
+</head>
+<body>
+  <div class="top"><a class="brand" href="../">Monsef<span>.</span></a><a href="../#writing">← All writing</a></div>
+  <article>
+    <div class="meta">Case study · Nine</div>
+    <h1>Sudoku with exactly one answer</h1>
+    <p class="dek">A random grid with holes is not a Sudoku. A real puzzle has one solution and a difficulty you can promise. Here is how Nine makes both.</p>
+
+    <h2>Two requirements</h2>
+    <p>A good generator has to guarantee two things:</p>
+    <ul>
+      <li><strong>Uniqueness.</strong> If a puzzle has two solutions, the player eventually has to guess, and the game can mark a correct-looking move as wrong.</li>
+      <li><strong>Honest difficulty.</strong> “Hard” should mean it needs harder reasoning, not just fewer givens.</li>
+    </ul>
+
+    <h2>Start full, then dig</h2>
+    <p>Nine first builds a random <em>complete</em> grid with its solver, then removes cells. Cells go in symmetric pairs, <code>i</code> and <code>80 − i</code>, so the puzzle has the rotational symmetry people expect from printed Sudoku. After each removal the board must still have exactly one solution, or the pair goes back.</p>
+
+    <h2>Counting to two</h2>
+    <p>Checking uniqueness doesn't need every solution, only whether there is more than one. The solver takes a limit and stops as soon as it has seen two:</p>
+<pre><code>public static func count(_ board: Board, limit: Int = 2) -&gt; Int {
+    var b = board, n = 0
+    search(&amp;b, order: nil) { _ in n += 1; return n &lt; limit }
+    return n
+}</code></pre>
+    <p>The search itself is a backtracking solver that keeps each row, column and box's candidates as 9-bit masks and always fills the cell with the fewest options first (MRV). That keeps a uniqueness check cheap enough to run after every single removal.</p>
+
+    <h2>Grading like a person</h2>
+    <p>Difficulty comes from a separate <strong>logic solver</strong> that only uses techniques a human would: hidden singles, naked singles and locked candidates. The hardest technique it needs becomes the grade. If those techniques can't finish the puzzle at all, it is Expert.</p>
+    <p>Each level also has a floor on givens (38 for Easy down to 22 for Expert), and digging stops removing a pair if it would push the grade <em>above</em> the target. An Easy puzzle never accidentally needs locked candidates.</p>
+
+    <h2>When the dice don't cooperate</h2>
+    <p>Digging is random, so some attempts land a level too easy. The first version simply returned the last attempt, and tests showed Hard puzzles sometimes grading Medium. Now the generator tries up to 60 grids and keeps the attempt whose grade is <em>closest</em> to the target, stopping early on an exact hit. In the test sweep, 7 of 8 seeds hit Hard exactly.</p>
+    <p class="note">Everything is seeded with a small SplitMix64 generator, so a puzzle is reproducible from its seed, which makes tests deterministic and bugs repeatable.</p>
+
+    <h2>The payoff in the app</h2>
+    <p>Because the same logic engine grades puzzles, it can also <em>explain</em> moves. The hint card doesn't just reveal a digit: it names the technique that finds it and explains the reasoning in a sentence, and only then offers to fill it in.</p>
+    <div class="end"><a href="https://github.com/monsefknk/Nine">Read the code on GitHub →</a><a href="../#writing">More writing</a></div>
+  </article>
+</body>
+</html>

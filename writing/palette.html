@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fuzzy search that picks the best match · Monsef Kounka</title>
+  <meta name="description" content="Why Palette's fuzzy matcher uses dynamic programming instead of the first greedy match, and how it was verified against brute force.">
+  <link rel="stylesheet" href="article.css">
+  <script>(()=>{const s=localStorage.getItem('theme');document.documentElement.dataset.theme=s||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')})()</script>
+</head>
+<body>
+  <div class="top"><a class="brand" href="../">Monsef<span>.</span></a><a href="../#writing">← All writing</a></div>
+  <article>
+    <div class="meta">Case study · Palette</div>
+    <h1>Fuzzy search that picks the best match</h1>
+    <p class="dek">Typing “nf” should find <strong>N</strong>ew <strong>F</strong>ile, not a<strong>n</strong>y <strong>f</strong>. The difference is choosing the best alignment instead of the first one.</p>
+
+    <h2>Greedy isn't enough</h2>
+    <p>The simplest fuzzy matcher walks the candidate and takes each query letter the first time it appears. It answers “is this a match?” correctly but highlights the wrong letters and scores badly. For the query <code>ct</code> in <code>cat-toy</code>, greedy picks the <code>t</code> in “cat”, while a person would pick the <code>t</code> that starts “toy”.</p>
+
+    <h2>Scoring what people mean</h2>
+    <p>Palette's matcher, modelled on fzf, rewards the letters people aim for:</p>
+    <ul>
+      <li>a base score for every matched character;</li>
+      <li>bonuses at word boundaries (after a space, <code>-</code>, <code>_</code>, <code>/</code> or <code>.</code>), at camelCase humps and on the very first character;</li>
+      <li>a bonus for consecutive runs;</li>
+      <li>a penalty for gaps: larger to open one, smaller for each extra skipped character.</li>
+    </ul>
+
+    <h2>Dynamic programming</h2>
+    <p>With scores defined, the best alignment is a classic DP. <code>h[i][j]</code> is the best score with the first <code>i + 1</code> query characters matched and character <code>i</code> placed exactly at candidate position <code>j</code>:</p>
+<pre><code>for i in 1..&lt;n {
+    for j in i..&lt;m where cn[j] == qn[i] {
+        for p in (i - 1)..&lt;j where h[i - 1][p] &gt; none {
+            let s = h[i - 1][p] + step(from: p, to: j, bonus)
+            if s &gt; h[i][j] { h[i][j] = s; from[i][j] = p }
+        }
+    }
+}</code></pre>
+    <p>A <code>from</code> table records each choice so the winning positions can be traced back for highlighting. That is O(n·m²) for a query of n characters and a candidate of m, which is tiny for command names. A quick subsequence check rejects non-matches before any table is built.</p>
+
+    <h2>Proving it with brute force</h2>
+    <p>My first DP had muddled gap maths and still passed my hand-written examples. What caught it was a test that enumerates <em>every</em> possible alignment of short queries in short strings, scores each with the same rules, and checks that the DP's answer equals the brute-force maximum.</p>
+    <p class="note">When a fast algorithm has a slow, obviously correct twin, test one against the other.</p>
+
+    <h2>Small touches</h2>
+    <ul>
+      <li><strong>Smart case:</strong> a capital letter in the query makes the match case-sensitive.</li>
+      <li><strong>Shorter wins ties:</strong> “Open” ranks above “Open Recent” for <code>open</code>.</li>
+      <li><strong>Stable ranking:</strong> equal scores keep their original order, so the list doesn't jump while typing.</li>
+    </ul>
+    <p>A simpler JavaScript cousin of this matcher powers the ⌘K search on <a href="../">this site</a>.</p>
+    <div class="end"><a href="https://github.com/monsefknk/Palette">Read the code on GitHub →</a><a href="../#writing">More writing</a></div>
+  </article>
+</body>
+</html>

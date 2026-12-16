@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixing a colour without changing it · Monsef Kounka</title>
+  <meta name="description" content="How Contrast finds the nearest accessible colour by moving only lightness in OKLCH, then double-checks the hex code.">
+  <link rel="stylesheet" href="article.css">
+  <script>(()=>{const s=localStorage.getItem('theme');document.documentElement.dataset.theme=s||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')})()</script>
+</head>
+<body>
+  <div class="top"><a class="brand" href="../">Monsef<span>.</span></a><a href="../#writing">← All writing</a></div>
+  <article>
+    <div class="meta">Case study · Contrast</div>
+    <h1>Fixing a colour without changing it</h1>
+    <p class="dek">When a brand colour fails WCAG contrast, the usual advice is “make it darker”. Contrast finds exactly how much darker, without turning your orange brown.</p>
+
+    <h2>The problem</h2>
+    <p>WCAG asks for a contrast ratio of 4.5:1 between normal text and its background. Plenty of brand colours miss it: white text on a bright orange button sits well below the threshold. Designers fix this by eye, nudging a slider until the checker turns green, and the result often drifts in hue or goes muddy.</p>
+    <p>I wanted the app to answer a precise question: <em>what is the closest colour to this one that passes?</em></p>
+
+    <h2>Why not just darken the RGB?</h2>
+    <p>Scaling red, green and blue down together does lower lightness, but sRGB is not perceptually uniform. The same step changes how bright a yellow looks far more than a blue, and saturated colours shift in hue as channels clip. “Closest” in RGB is not “closest” to the eye.</p>
+    <p>So Contrast works in <strong>OKLCH</strong>, Björn Ottosson's perceptual colour space. It splits a colour into lightness (L), chroma (C) and hue (h), and changing L changes only how light the colour looks. If the fix moves only L, the hue stays exactly the same by construction.</p>
+
+    <h2>Searching lightness, not guessing it</h2>
+    <p>For a fixed background, contrast changes <em>monotonically</em> as L moves towards white or towards black. That makes binary search exact and cheap. The fixer tries both directions, skips any direction where even pure white or black can't reach the target, and searches 30 halvings deep:</p>
+<pre><code>var near = base.l, far = end          // end is 1.0 (lighter) or 0.0 (darker)
+for _ in 0..&lt;30 {
+    let mid = (near + far) / 2
+    probe.l = mid
+    if probe.rgb.contrast(with: background) &gt;= target { far = mid } else { near = mid }
+}</code></pre>
+    <p>Both candidates are compared by how far L moved, and the smaller change wins. Sometimes a lighter fix is closer than a darker one, which a “just darken it” rule would never find.</p>
+
+    <h2>Staying inside the screen's colours</h2>
+    <p>Not every OKLCH colour can be shown in sRGB. Pushing a vivid colour lighter can leave the gamut, and naive clipping changes its hue. When that happens Contrast binary-searches <strong>chroma</strong> instead, keeping hue and lightness and giving up only as much saturation as it must.</p>
+
+    <h2>The bug the tests caught</h2>
+    <p>The first version sometimes returned nothing for colours that clearly had a fix. The cause was the last step. The search finds a colour at, say, 4.5003:1, and then it is written out as an 8-bit hex code like <code>#C2410C</code>. Rounding each channel to the nearest integer can cost a hair of contrast, and 4.4996 fails.</p>
+    <p class="note">The answer the user copies is the hex code, so the hex code is what has to pass.</p>
+    <p>The fix nudges L by 0.001 at a time and re-checks the <em>rounded</em> colour until it passes, giving up after 100 steps. A test now asserts that every suggestion's hex value meets the target on its own.</p>
+
+    <h2>What I took from it</h2>
+    <ul>
+      <li>Pick the space where the property you care about is a single axis. Then “closest” becomes a one-dimensional search.</li>
+      <li>Monotonic plus bounded means binary search, and it is exact, not approximate.</li>
+      <li>Test the thing the user actually receives (here, the hex string), not an intermediate value.</li>
+    </ul>
+    <div class="end"><a href="https://github.com/monsefknk/Contrast">Read the code on GitHub →</a><a href="../#writing">More writing</a></div>
+  </article>
+</body>
+</html>
