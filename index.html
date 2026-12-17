@@ -320,9 +320,9 @@
         </a>
       </div>
       <div class="stats">
-        <div><b data-count="19">19</b>apps</div>
-        <div><b data-count="13">13</b>Swift tools &amp; packages</div>
-        <div><b data-count="380">380</b>unit tests passing</div>
+        <div><b data-count="21">21</b>apps</div>
+        <div><b data-count="16">16</b>Swift tools &amp; packages</div>
+        <div><b data-count="462">462</b>unit tests passing</div>
       </div>
     </div>
   </header>
@@ -602,6 +602,34 @@
           <article class="app" data-cat="mac">
             <div class="app-text">
               <div class="app-title">
+                <img src="assets/redact-icon.png" alt="" width="56" height="56">
+                <div><h3>Redact</h3><span class="kind">macOS app</span></div>
+              </div>
+              <p>Paste a screenshot and Redact covers what you didn’t mean to share: email addresses, phone numbers, API keys and passwords, card numbers, IBANs, IP addresses and faces. Click a box to uncover it, then copy the clean image.</p>
+              <ul><li>Reads text and finds faces on-device with Apple’s Vision framework; it never touches the network</li><li>Card numbers must pass the Luhn checksum and IBANs the mod-97 check, so order numbers aren’t flagged</li><li>Solid boxes only, since blur can be reversed, and exports carry no metadata or GPS location</li></ul>
+              <div class="tags"><span class="tag">macOS</span><span class="tag">Vision</span><span class="tag">SwiftUI</span><span class="tag">Privacy</span></div>
+              <div class="links"><a class="btn" href="https://github.com/monsefknk/Redact">View code →</a><a class="btn" href="https://github.com/monsefknk/Redact/releases/latest">Download</a></div>
+            </div>
+            <div class="phones"><img src="assets/redact-covered.png" alt="Redact covering a phone number, card number, IBAN, IP address and password in a support email" loading="lazy" style="max-width:560px;width:100%;border-radius:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)"></div>
+          </article>
+
+          <article class="app" data-cat="mac">
+            <div class="app-text">
+              <div class="app-title">
+                <img src="assets/runaway-icon.png" alt="" width="56" height="56">
+                <div><h3>Runaway</h3><span class="kind">macOS menu bar app</span></div>
+              </div>
+              <p>Tells you when a process has been burning CPU for minutes while you’re on battery, with Quit and Ignore right in the notification. Builds and page loads don’t set it off.</p>
+              <ul><li>A process must average over the line for the whole window (80% of a core for 5 minutes by default)</li><li>Reads CPU time with libproc: a pass over ~800 processes takes about 1.5 ms, and it idles at 0.0% CPU</li><li>Knows a “Chrome Helper (Renderer)” belongs to Chrome, and leaves the app you’re using alone</li></ul>
+              <div class="tags"><span class="tag">macOS</span><span class="tag">libproc</span><span class="tag">IOKit</span><span class="tag">SwiftUI</span></div>
+              <div class="links"><a class="btn" href="https://github.com/monsefknk/Runaway">View code →</a><a class="btn" href="https://github.com/monsefknk/Runaway/releases/latest">Download</a></div>
+            </div>
+            <div class="phones"><img src="assets/runaway-hot.png" alt="Runaway's menu showing a process that has been busy for minutes" loading="lazy" style="max-width:380px;width:100%;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)"></div>
+          </article>
+
+          <article class="app" data-cat="mac">
+            <div class="app-text">
+              <div class="app-title">
                 <img src="assets/twins-icon.png" alt="" width="56" height="56">
                 <div><h3>Twins</h3><span class="kind">macOS utility</span></div>
               </div>
@@ -651,6 +679,33 @@
           <p>Reusable code and developer tools, tested and documented.</p>
         </div>
         <div class="grid">
+          <article class="card">
+            <h3>Vet</h3>
+            <p>Checks a Mac app before you trust it: who signed it, whether Apple notarized it, whether it needs Rosetta, what it may ask for and what it installs alongside itself. A whole Applications folder takes about two seconds.</p>
+<pre><span class="c">$</span> vet "Retro Clock.app"
+  ! Signed without a developer identity (ad-hoc)
+  ! Gatekeeper would stop it from opening
+  ! Intel only: it runs through Rosetta 2</pre>
+            <div class="tags"><span class="tag">CLI</span><span class="tag">Security framework</span><span class="tag">Mach-O</span><span class="tag">XCTest</span></div>
+            <a class="more" href="https://github.com/monsefknk/Vet">View on GitHub →</a>
+          </article>
+          <article class="card">
+            <h3>Rook</h3>
+            <p>A chess engine you can play in the terminal or plug into any chess GUI over UCI. Bitboard move generator checked against published perft counts; principal variation search with a transposition table, null-move pruning and late move reductions.</p>
+<pre><span class="c">$</span> rook perft 6
+119060324 nodes · 5.3 s · 22.4M nodes/s
+<span class="c">$</span> rook play</pre>
+            <div class="tags"><span class="tag">CLI</span><span class="tag">Bitboards</span><span class="tag">macOS &amp; Linux</span><span class="tag">XCTest</span></div>
+            <a class="more" href="https://github.com/monsefknk/Rook">View on GitHub →</a>
+          </article>
+          <article class="card">
+            <h3>Frame</h3>
+            <p>Turns raw App Store screenshots into framed marketing images from the command line: devices drawn in code, captions fitted to the space, every image at an upload-ready size.</p>
+<pre><span class="c">$</span> frame screens/ -c captions.txt
+<span class="c">$</span> frame check framed/</pre>
+            <div class="tags"><span class="tag">CLI</span><span class="tag">Core Graphics</span><span class="tag">Core Text</span><span class="tag">XCTest</span></div>
+            <a class="more" href="https://github.com/monsefknk/Frame">View on GitHub →</a>
+          </article>
           <article class="card">
             <h3>Scrub</h3>
             <p>Finds stale build output in every ecosystem at once (node_modules, target, .build, DerivedData, virtualenvs: 27 kinds) and moves it to the Trash. One binary for macOS and Linux.</p>
