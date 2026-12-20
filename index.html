@@ -7,7 +7,7 @@
   <meta name="description" content="Monsef Kounka builds native iPhone and Mac apps in Swift and SwiftUI, with carefully tested logic underneath.">
   <meta property="og:title" content="Monsef Kounka — Portfolio">
   <meta property="og:description" content="iOS apps in Swift and SwiftUI, Swift packages and command-line tools.">
-  <meta property="og:image" content="https://monsefknk.github.io/assets/tabby-detail.jpg">
+  <meta property="og:image" content="https://monsefknk.github.io/assets/brim-notch-player.png">
   <meta name="theme-color" content="#0b0b0f">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23e5383b'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'>MK</text></svg>">
   <style>
@@ -122,6 +122,48 @@
     .section-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
     h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.03em; margin: 0; }
     .section-head p { color: var(--muted); margin: 0; max-width: 32rem; }
+
+    /* Featured project: Brim, in its own lavender and peach. Always dark, like the notch. */
+    .featured { padding-top: clamp(1rem, 3vw, 2rem); }
+    .feature {
+      --l: #a196ff; --p: #ffb38a;
+      position: relative; overflow: hidden; border-radius: 28px; color: #f2f2f5;
+      background: radial-gradient(120% 90% at 85% 0%, rgba(161,150,255,.22), transparent 55%),
+                  radial-gradient(80% 70% at 0% 100%, rgba(255,179,138,.12), transparent 60%),
+                  linear-gradient(180deg, #17152a, #0d0c16);
+      border: 1px solid rgba(161,150,255,.25);
+      box-shadow: 0 40px 80px -30px rgba(40,30,90,.6);
+      padding: clamp(1.5rem, 4.5vw, 3.2rem);
+    }
+    .feature::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: linear-gradient(90deg, var(--l), var(--p)); }
+    .feature-top { display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+    @media (max-width: 900px) { .feature-top { grid-template-columns: 1fr; } }
+    .feature .eyebrow-f { display: inline-flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--l); margin-bottom: 1rem; }
+    .feature .eyebrow-f i { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, var(--l), var(--p)); box-shadow: 0 0 12px var(--l); }
+    .feature-title { display: flex; align-items: center; gap: 1rem; margin-bottom: .6rem; }
+    .feature-title img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+    .feature h2 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 0; }
+    .feature .tagline { margin: 0; font-size: 1.05rem; background: linear-gradient(90deg, var(--l), var(--p)); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 600; }
+    .feature p.lead-f { color: #c9c9d3; margin: 1rem 0 1.4rem; font-size: 1.02rem; }
+    .feature-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+    .feature .btn { border-color: rgba(255,255,255,.14); color: #f2f2f5; background: rgba(255,255,255,.04); }
+    .feature .btn.brim { background: var(--l); border-color: var(--l); color: #14121f; font-weight: 650; }
+    .feature .btn.brim:hover { background: #b3aaff; }
+    .feature-shot img { width: 100%; height: auto; display: block; border-radius: 16px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.06); }
+    .highlights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: clamp(1.8rem, 4vw, 2.6rem); }
+    @media (max-width: 900px) { .highlights { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .highlights { grid-template-columns: 1fr; } }
+    .highlight { background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.07); border-radius: 16px; padding: 1.1rem 1.1rem 1.2rem; }
+    .highlight b { display: block; font-size: 1rem; margin-bottom: .3rem; color: #f2f2f5; }
+    .highlight b span { color: var(--l); }
+    .highlight p { margin: 0; color: #a0a0ad; font-size: .92rem; }
+    .gallery { display: grid; grid-template-columns: 1.3fr 1.3fr 1fr; gap: 1rem; margin-top: 1rem; }
+    @media (max-width: 900px) { .gallery { grid-template-columns: 1fr; } }
+    .gallery figure { margin: 0; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .gallery img { width: 100%; height: 150px; object-fit: cover; object-position: top center; display: block; }
+    .gallery figcaption { padding: .7rem .9rem .8rem; font-size: .86rem; color: #a0a0ad; }
+    .feature-meta { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 1.4rem; color: #8b8b99; font-size: .85rem; }
+    .feature-meta span::before { content: "•"; color: var(--l); margin-right: .5rem; }
 
     /* App cards */
     .apps { display: grid; gap: 1.5rem; }
@@ -284,6 +326,7 @@
     <div class="wrap">
       <a class="logo" href="#top">Monsef<span>.</span></a>
       <ul>
+        <li><a href="#brim">Brim</a></li>
         <li><a href="#apps">Apps</a></li>
         <li><a href="#tools">Tools</a></li>
         <li><a href="#approach">Approach</a></li>
@@ -313,7 +356,8 @@
       <h1>Hi, I'm <span class="grad">Monsef Kounka</span>.</h1>
       <p class="lead">I build native apps for iPhone and Mac, and the well-tested logic underneath them. I love problems where math and logic matter: fair splits to the cent, Sudoku puzzles with exactly one solution, colours that stay readable for everyone.</p>
       <div class="actions">
-        <a class="btn primary" href="#apps">See my work</a>
+        <a class="btn primary" href="#brim">Meet Brim</a>
+        <a class="btn" href="#apps">See all work</a>
         <a class="btn" href="https://github.com/monsefknk">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
           GitHub
@@ -328,6 +372,47 @@
   </header>
 
   <main>
+    <section class="featured" id="brim" aria-labelledby="brim-title">
+      <div class="wrap">
+        <div class="feature">
+          <div class="feature-top">
+            <div>
+              <span class="eyebrow-f"><i></i> Featured project</span>
+              <div class="feature-title">
+                <img src="assets/brim-icon.png" alt="" width="72" height="72">
+                <div>
+                  <h2 id="brim-title">Brim</h2>
+                  <p class="tagline">Your MacBook's notch, put to work.</p>
+                </div>
+              </div>
+              <p class="lead-f">A macOS app that turns the notch into a small workspace. Hover and it opens onto a music player with the cover on a spinning record. Beside it are a focus timer traced along the notch's edge, a shelf for files, your next meetings, notes and quick tools. It's my main project, and I keep improving it.</p>
+              <div class="feature-actions">
+                <a class="btn brim" href="https://github.com/monsefknk/Brim">View on GitHub →</a>
+                <a class="btn" href="https://github.com/monsefknk/Brim#how-it-works">How it works</a>
+              </div>
+            </div>
+            <div class="feature-shot">
+              <img src="assets/brim-notch-player.png" alt="Brim's notch open on the music player: a record spinning beside the song title, a progress bar and playback buttons" width="1200" height="520">
+            </div>
+          </div>
+
+          <div class="highlights">
+            <div class="highlight"><b><span>♪</span> Music player</b><p>Apple Music, Spotify or YouTube Music. Spinning vinyl or still cover, seek by dragging, glow tinted from the artwork.</p></div>
+            <div class="highlight"><b><span>◔</span> Focus &amp; shelf</b><p>Pomodoro sessions drawn along the notch's edge, and a shelf to park files and drag them out again.</p></div>
+            <div class="highlight"><b><span>▤</span> Calendar</b><p>What's on now and next, a Join button for Zoom, Meet and Teams, and reminders as peeks.</p></div>
+            <div class="highlight"><b><span>⚡</span> ~0.1% CPU idle</b><p>No global mouse watching while closed; battery and music arrive as events, not polling.</p></div>
+          </div>
+
+          <div class="gallery">
+            <figure><img src="assets/brim-closed-music.png" alt="The closed notch with a tiny album cover on the left and a level meter on the right" loading="lazy"><figcaption>Closed: what's playing, beside the notch</figcaption></figure>
+            <figure><img src="assets/brim-focus.png" alt="The focus timer at 15:42 with two sessions done" loading="lazy"><figcaption>Focus timer, traced along the edge</figcaption></figure>
+            <figure><img src="assets/brim-settings.png" alt="Brim's settings window showing the music source and artwork choices" loading="lazy"><figcaption>Settings window</figcaption></figure>
+          </div>
+
+          <div class="feature-meta"><span>Swift 6 &amp; SwiftUI + AppKit</span><span>54 unit tests</span><span>macOS 14+</span><span>No private APIs</span><span>Inspired by boring.notch, written from scratch</span></div>
+        </div>
+      </div>
+    </section>
     <section id="apps">
       <div class="wrap">
         <div class="section-head">
@@ -554,7 +639,7 @@
               <div class="tags"><span class="tag">AppKit</span><span class="tag">SwiftUI</span><span class="tag">macOS</span><span class="tag">Swift Testing</span></div>
               <div class="links"><a class="btn" href="https://github.com/monsefknk/Brim">View code →</a></div>
             </div>
-            <div class="phones"><img src="assets/brim-player.png" alt="Brim's notch open on the music player, a record spinning beside the controls" loading="lazy" style="max-width:560px;width:100%;border-radius:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)"></div>
+            <div class="phones"><img src="assets/brim-shelf.png" alt="Brim's shelf holding five files in the open notch" loading="lazy" style="max-width:560px;width:100%;border-radius:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)"></div>
           </article>
 
           <article class="app" data-cat="mac">
